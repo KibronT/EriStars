@@ -25,6 +25,11 @@ What the site currently publishes, where each fact came from, and what the club 
 - [ ] **Nonprofit status wording**: the site says "nonprofit organization." Confirm whether to say "501(c)(3)."
 - [ ] **Program details**: ages, levels, schedules, locations and fees are blank (shown as "Contact us for current details").
 - [ ] **"Player Development" program**: confirm it reflects how teams currently compete (organized league play).
+- [ ] **New photos (Dec 2026)**: confirm guardian consent for the field, college prep and graduation photos. Captions come from the file names and dates:
+  - Atlanta summer youth tournament, June 2019 (Alex Fotography)
+  - College prep at Montgomery Blair High School, November 2021 (Alex Fotography)
+  - Graduations, 2021 and 2022 (Alex Fotography)
+  - The six turf team photos (`_DSC08xx`) are dated July 2022, photographer unknown. Add a credit in `images.js` if needed.
 - [ ] **Volunteer screening line** on Get Involved ("may need to complete screening"): confirm or remove.
 
 ## 📝 Content to supply

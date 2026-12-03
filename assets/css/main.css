@@ -264,7 +264,7 @@ body.drawer-open { overflow: hidden; }
 }
 .hero-media, .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-media { z-index: -2; }
-.hero-media img { object-fit: cover; object-position: 50% 0%; }
+.hero-media img { object-fit: cover; object-position: 50% 35%; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
@@ -273,9 +273,20 @@ body.drawer-open { overflow: hidden; }
 }
 @media (max-width: 799px) {
   .hero::before { background: linear-gradient(0deg, rgba(8,10,12,.96) 10%, rgba(8,10,12,.65) 55%, rgba(8,10,12,.35) 100%); }
-  .hero-media img { object-position: 30% 0%; }
 }
 .hero-content { padding-bottom: clamp(2.5rem, 1rem + 5vw, 5rem); }
+
+/* Hero slideshow: photos stack and crossfade. */
+.hero-media img { opacity: 0; transition: opacity 1.4s var(--ease); }
+.hero-media img:first-child, .hero-media img.is-active { opacity: 1; }
+.hero-media:has(img.is-active) img:not(.is-active) { opacity: 0; }
+.hero-pause {
+  position: absolute; right: clamp(1rem, 3vw, 2rem); top: calc(var(--header-h) + 1rem); z-index: 1;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
+  display: grid; place-items: center; background: rgba(8,10,12,.45); color: var(--white); cursor: pointer;
+}
+.hero-pause:hover { background: rgba(8,10,12,.7); }
+.hero-pause svg { width: 16px; height: 16px; }
 .hero-content .eyebrow { color: var(--white); }
 .hero-title { font-size: var(--fs-hero); font-weight: 800; line-height: .86; margin: 1.25rem 0 1.5rem; max-width: 10ch; }
 .hero-title em { font-style: normal; color: var(--brand-green); }
@@ -362,7 +373,7 @@ body.drawer-open { overflow: hidden; }
 .program-card--brand::before { background: radial-gradient(120% 80% at 100% 0%, rgba(18,173,43,.18), transparent 60%); }
 .program-card--brand .program-mark {
   position: absolute; right: -14%; top: -10%; width: 70%; aspect-ratio: 1; opacity: .1; z-index: -1;
-  background: url("../images/favicon-192.png") center / contain no-repeat; filter: grayscale(1);
+  background: url("../images/icons/favicon-192.png") center / contain no-repeat; filter: grayscale(1);
 }
 .program-card-body { margin-top: auto; padding: 1.75rem; display: grid; gap: .75rem; }
 .program-card-num { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brand-green); letter-spacing: .1em; }
@@ -492,6 +503,53 @@ body.drawer-open { overflow: hidden; }
 .section--dark .gallery-item figcaption { color: var(--gray-400); }
 .gallery-item figcaption strong { color: var(--text); font-weight: 600; }
 .section--dark .gallery-item figcaption strong { color: var(--white); }
+
+/* Gallery layouts. Most club photos are 3:2, so tiles keep that shape and
+   group photos are not cropped. */
+.gallery--mosaic, .gallery--grid, .gallery--pair, .gallery--portrait { gap: var(--space-3); grid-template-columns: repeat(2, 1fr); }
+.gallery--mosaic .gallery-btn img, .gallery--grid .gallery-btn img,
+.gallery--pair .gallery-btn img, .gallery--portrait .gallery-btn img { aspect-ratio: 3 / 2; height: auto; }
+.gallery--mosaic .gallery-btn .zoom, .gallery--grid .gallery-btn .zoom, .gallery--portrait .gallery-btn .zoom { right: .6rem; bottom: .6rem; width: 36px; height: 36px; }
+.gallery-note { margin-top: 1rem; font-size: var(--fs-sm); color: var(--text-muted); }
+.section--dark .gallery-note { color: var(--text-on-dark-muted); }
+
+/* mosaic: first photo across the top; an even count fills both columns */
+.gallery--mosaic > :first-child, .gallery--mosaic > :last-child:nth-child(even) { grid-column: span 2; }
+@media (min-width: 1000px) {
+  .gallery--mosaic { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .gallery--mosaic > :last-child:nth-child(even) { grid-column: auto; }
+  .gallery--mosaic > :first-child { grid-row: span 2; }
+  .gallery--mosaic > :first-child .gallery-btn { height: 100%; }
+  .gallery--mosaic > :first-child .gallery-btn img { position: absolute; inset: 0; aspect-ratio: auto; }
+}
+
+/* grid: same-size tiles */
+@media (min-width: 1000px) { .gallery--grid { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); } }
+
+/* pair: two large photos, stacked on phones */
+.gallery--pair { grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 640px) { .gallery--pair { grid-template-columns: repeat(2, 1fr); } }
+
+/* portrait: [1] portrait, [2] wide, [3] [4] small. Column widths match the
+   photos' shapes, so the portrait lines up with its neighbours uncropped. */
+.gallery--portrait { grid-template-columns: 8fr 9fr; }
+.gallery--portrait > :nth-child(1) { grid-column: 1; grid-row: 2 / span 2; }
+.gallery--portrait > :nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+.gallery--portrait > :nth-child(3) { grid-column: 2; grid-row: 2; }
+.gallery--portrait > :nth-child(4) { grid-column: 2; grid-row: 3; }
+/* The portrait fills the height its neighbours set. */
+.gallery--portrait > :first-child .gallery-btn { height: 100%; }
+.gallery--portrait > :first-child .gallery-btn img { position: absolute; inset: 0; aspect-ratio: auto; }
+@media (min-width: 900px) {
+  .gallery--portrait { grid-template-columns: 4fr 3fr 3fr; gap: var(--space-4); }
+  .gallery--portrait > :nth-child(1) { grid-row: 1 / span 2; }
+  .gallery--portrait > :nth-child(2) { grid-column: 2 / span 2; }
+  .gallery--portrait > :nth-child(3) { grid-row: 2; }
+  .gallery--portrait > :nth-child(4) { grid-column: 3; grid-row: 2; }
+}
+
+/* A photo row inside a program-detail article spans both columns. */
+.program-detail > .program-detail-photos { grid-column: 1 / -1; }
 
 .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; }
 .lightbox::backdrop { background: rgba(5,6,8,.92); }

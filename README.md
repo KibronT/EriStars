@@ -48,7 +48,11 @@ assets/
     programs.js       Programs
     teams.js          Teams (each one gets its own page automatically)
     content.js        News, partners, locations, leadership, coaches, registration
-  images/             Optimized images (WebP in several sizes) + logos + favicons
+  images/             Optimized images used by the site
+    brand/            Club logos + site credit logo
+    icons/            Favicons and the Apple touch icon
+    photos/           Photos (WebP in several sizes), one folder per subject:
+                      team/, field/, college-prep/, graduation/
 
 robots.txt, sitemap.xml, .nojekyll
 ```
@@ -77,7 +81,7 @@ Empty lists show a polished "coming soon" state instead of fake content. The hom
 ### Adding a new photo
 
 1. Export it at about 600, 960 and 1600 px wide, as WebP if possible (JPG also works).
-2. Put the files in `assets/images/`.
+2. Put the files in the matching folder under `assets/images/photos/` (or make a new one).
 3. Add an entry in `assets/data/images.js` with `src`, `srcset`, `width`, `height` and descriptive `alt` text.
 4. Use its key anywhere an image is accepted (programs, teams, news, gallery).
 
@@ -115,9 +119,9 @@ All links are relative, so the site works at that address and on a custom domain
 
 - Replace `YOUR-DOMAIN` in `sitemap.xml`, then uncomment the `Sitemap:` line in `robots.txt`.
 - Set `siteUrl` in `assets/data/site.js`.
-- Optionally make the `og:image` tags absolute (`https://your-domain/assets/images/team-hero-1200.jpg`) so link previews show the photo.
+- Optionally make the `og:image` tags absolute (`https://your-domain/assets/images/photos/team/team-hero-1200.jpg`) so link previews show the photo.
 
-The original full-size photos in the project root (`*.jpg`) aren't used by the site. You can move them out of the folder before publishing to keep the repository small.
+The full-size original photos are kept outside this repository, in `EriStar Website/Original Photos/`. The site only uses the optimized copies in `assets/images/photos/`.
 
 ---
 

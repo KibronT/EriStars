@@ -133,7 +133,7 @@
       '<header class="site-header" id="site-header">' +
         '<div class="container header-inner">' +
           '<a class="brand" href="index.html" aria-label="EriStars Sports Club home">' +
-            '<img src="assets/images/logo-light.png" alt="EriStars Sports Club" width="480" height="225">' +
+            '<img src="assets/images/brand/logo-light.png" alt="EriStars Sports Club" width="480" height="225">' +
           "</a>" +
           '<nav class="primary-nav" aria-label="Main"><ul class="nav-list">' + desktop + "</ul></nav>" +
           '<div class="header-actions">' +
@@ -146,7 +146,7 @@
         '<div class="drawer-backdrop" data-close-drawer></div>' +
         '<div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Site menu">' +
           '<div class="drawer-head">' +
-            '<img src="assets/images/logo-light.png" alt="EriStars Sports Club" width="480" height="225">' +
+            '<img src="assets/images/brand/logo-light.png" alt="EriStars Sports Club" width="480" height="225">' +
             '<button class="menu-toggle" type="button" data-close-drawer aria-label="Close menu">' + ICON.close + "</button>" +
           "</div>" +
           '<nav class="drawer-body" aria-label="Mobile"><ul class="drawer-nav">' + mobile + "</ul></nav>" +
@@ -171,7 +171,7 @@
         '<div class="stripe stripe--full"><span></span></div>' +
         '<div class="container footer-top">' +
           '<div class="footer-brand">' +
-            '<img src="assets/images/logo-light.png" alt="EriStars Sports Club" width="480" height="225" loading="lazy">' +
+            '<img src="assets/images/brand/logo-light.png" alt="EriStars Sports Club" width="480" height="225" loading="lazy">' +
             '<p class="footer-tagline">' + esc(SITE.tagline) + "</p>" +
             "<p>A community youth soccer organization founded in " + esc(SITE.founded) + ", developing athletes, students and leaders across the DMV.</p>" +
             '<div class="mt-5">' + socialLinks() + "</div>" +
@@ -353,7 +353,7 @@
   function programDetail(p) {
     var media = p.image
       ? '<div class="program-detail-media">' + img(p.image, { sizes: "(min-width:900px) 40vw, 100vw", position: p.imagePosition }) + "</div>"
-      : '<div class="program-detail-media is-brand"><img src="assets/images/favicon-192.png" alt="" width="192" height="192" loading="lazy"></div>';
+      : '<div class="program-detail-media is-brand"><img src="assets/images/icons/favicon-192.png" alt="" width="192" height="192" loading="lazy"></div>';
     var reg = p.registration
       ? '<a class="btn" href="' + esc(p.registration) + '">Registration information ' + ICON.arrow + "</a>"
       : '<a class="btn" href="' + esc(p.link) + '">Learn more ' + ICON.arrow + "</a>";
@@ -376,7 +376,7 @@
   function teamCard(t) {
     var media = t.image
       ? '<div class="team-card-media">' + img(t.image, { sizes: "(min-width:1000px) 33vw, (min-width:640px) 50vw, 100vw", alt: "" }) + "</div>"
-      : '<div class="team-card-media is-placeholder"><img src="assets/images/favicon-192.png" alt="" width="192" height="192" loading="lazy"></div>';
+      : '<div class="team-card-media is-placeholder"><img src="assets/images/icons/favicon-192.png" alt="" width="192" height="192" loading="lazy"></div>';
     var badges = '<span class="badge">' + esc(t.ageGroup) + "</span>" +
       (t.season ? '<span class="badge">' + esc(t.season) + "</span>" : "") +
       (t.competition ? '<span class="badge badge--green">' + esc(t.competition) + "</span>" : "");
@@ -573,16 +573,34 @@
       (related.length ? '<hr style="margin:3rem 0;border:0;border-top:1px solid var(--border)"><h2 class="h3" style="margin-bottom:1.5rem">Related news</h2><div class="grid grid--3">' + related.map(newsCard).join("") + "</div>" : "");
   };
 
+  /* Gallery layouts (data-layout). Captions for the compact layouts appear in
+     the lightbox; the page adds one shared caption below the photos.
+       (default) two large photos side by side, each with a caption
+       mosaic    first photo large, the rest in a balanced 3-column grid
+       grid      even grid of same-size photos (2 / 4 columns)
+       pair      two large photos side by side
+       portrait  first photo portrait, beside one wide and two small photos */
+  var GALLERY_SIZES = {
+    mosaic: ["(min-width:1000px) 66vw, 100vw", "(min-width:1000px) 33vw, 50vw"],
+    grid: ["(min-width:1000px) 25vw, 50vw"],
+    pair: ["(min-width:640px) 50vw, 100vw"],
+    portrait: ["(min-width:900px) 40vw, 47vw", "(min-width:900px) 60vw, 100vw", "(min-width:900px) 30vw, 53vw"]
+  };
+
   R["gallery"] = function (el) {
     var keys = (el.getAttribute("data-keys") || (D.gallery || []).join(",")).split(",").filter(function (k) { return IMAGES[k]; });
-    el.className = "gallery";
+    var layout = el.getAttribute("data-layout");
+    var sizes = GALLERY_SIZES[layout];
+    el.className = "gallery" + (sizes ? " gallery--" + layout : "");
     el.setAttribute("role", "list");
     el.innerHTML = keys.map(function (k, i) {
       var im = IMAGES[k];
+      var size = sizes ? sizes[Math.min(i, sizes.length - 1)] : i === 0 ? "(min-width:800px) 58vw, 100vw" : "(min-width:800px) 42vw, 100vw";
       return '<figure class="gallery-item" role="listitem"><button class="gallery-btn" type="button" data-lightbox="' + esc(k) + '" aria-label="View larger: ' + esc(im.caption || im.alt) + '">' +
-        img(k, { sizes: i === 0 ? "(min-width:800px) 58vw, 100vw" : "(min-width:800px) 42vw, 100vw" }) +
+        img(k, { sizes: size }) +
         '<span class="zoom" aria-hidden="true">' + ICON.zoom + "</span></button>" +
-        "<figcaption><strong>" + esc(im.caption || "") + "</strong>" + (im.credit ? "<span>" + esc(im.credit) + "</span>" : "") + "</figcaption></figure>";
+        (sizes ? "" : "<figcaption><strong>" + esc(im.caption || "") + "</strong>" + (im.credit ? "<span>" + esc(im.credit) + "</span>" : "") + "</figcaption>") +
+        "</figure>";
     }).join("");
   };
 
@@ -750,7 +768,7 @@
     promo.innerHTML =
       '<button class="promo-close" type="button" aria-label="Close LomiSpeak banner">' + ICON.close + "</button>" +
       '<div class="promo-head">' +
-        '<img src="assets/images/lomispeaklogo.webp" alt="" width="64" height="64">' +
+        '<img src="assets/images/brand/lomispeaklogo.webp" alt="" width="64" height="64">' +
         '<p><strong>LomiSpeak</strong>Use your voice to type Tigrinya</p>' +
       "</div>" +
       '<ul class="promo-badges" role="list">' + links.map(function (l) {
@@ -863,6 +881,71 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Homepage hero slideshow (photos listed in ERISTARS.heroSlides)      */
+  /* ------------------------------------------------------------------ */
+  function initHeroSlideshow() {
+    var media = $(".hero-media");
+    var first = media && $("img", media);
+    var keys = (D.heroSlides || []).filter(function (k) { return IMAGES[k]; });
+    if (!first || keys.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var DELAY = 6000;
+    var slides = [first];
+    var index = 0, timer = null, paused = false;
+    first.classList.add("is-active");
+
+    // Each photo is created only when it is next in line, so the page loads fast.
+    function slide(i) {
+      if (!slides[i]) {
+        var im = IMAGES[keys[i]];
+        var el = document.createElement("img");
+        el.alt = "";
+        el.decoding = "async";
+        el.sizes = "100vw";
+        if (im.srcset) el.srcset = im.srcset;
+        el.src = im.src;
+        media.appendChild(el);
+        slides[i] = el;
+      }
+      return slides[i];
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || document.hidden) return;
+      var next = (index + 1) % keys.length;
+      slide(next);
+      timer = setTimeout(function () { show(next); }, DELAY);
+    }
+
+    function show(i) {
+      var el = slide(i);
+      if (!el.complete) { el.addEventListener("load", function () { show(i); }, { once: true }); return; }
+      slides[index].classList.remove("is-active");
+      el.classList.add("is-active");
+      index = i;
+      schedule();
+    }
+
+    // Pause control (moving content must be stoppable).
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hero-pause";
+    var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+    var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+    function label() {
+      btn.innerHTML = paused ? PLAY : PAUSE;
+      btn.setAttribute("aria-label", paused ? "Play photo slideshow" : "Pause photo slideshow");
+    }
+    btn.addEventListener("click", function () { paused = !paused; label(); schedule(); });
+    label();
+    media.parentNode.appendChild(btn);
+
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Boot                                                                */
   /* ------------------------------------------------------------------ */
   renderHeader();
@@ -872,6 +955,7 @@
   initDrawer();
   renderAll(document);
   initLightbox();
+  initHeroSlideshow();
   initContactForm();
   initPromo();
 

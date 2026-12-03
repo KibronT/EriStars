@@ -22,8 +22,8 @@ ERISTARS.programs = [
     summary: "Year-round, age-appropriate training and organized play focused on skill development and a love of the game.",
     overview:
       "EriStars gives children and youth across the DC metro area a year-round opportunity to enjoy soccer. Sessions emphasize fundamentals, teamwork and sportsmanship in a supportive, family-centered environment.",
-    image: "teamHero",
-    imagePosition: "30% 40%",
+    image: "fieldAtl9134",
+    imagePosition: "35% 60%",
     link: "programs.html#youth-soccer",
     ages: null,
     level: "Open to players of all experience levels",
@@ -38,8 +38,8 @@ ERISTARS.programs = [
     summary: "Structured training and match play that help players grow technically, tactically and as teammates.",
     overview:
       "For players ready to take the next step, EriStars teams train and compete together in organized league play. The focus is long-term development (technique, decision-making and match performance), guided by the club’s commitment to sportsmanship over winning at all costs.",
-    image: "teamHero",
-    imagePosition: "88% 50%",
+    image: "fieldAtl8955",
+    imagePosition: "50% 60%",
     link: "programs.html#player-development",
     ages: null,
     level: null,
