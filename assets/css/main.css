@@ -288,7 +288,7 @@ body.drawer-open { overflow: hidden; }
 .hero-pause:hover { background: rgba(8,10,12,.7); }
 .hero-pause svg { width: 16px; height: 16px; }
 .hero-content .eyebrow { color: var(--white); }
-.hero-title { font-size: var(--fs-hero); font-weight: 800; line-height: .86; margin: 1.25rem 0 1.5rem; max-width: 10ch; }
+.hero-title { font-size: var(--fs-hero); font-weight: 800; line-height: .86; margin: 1.25rem 0 2rem; max-width: 10ch; }
 .hero-title em { font-style: normal; color: var(--brand-green); }
 .hero-lead { font-size: var(--fs-lead); max-width: 46ch; color: rgba(255,255,255,.86); margin-bottom: 2rem; }
 .hero-bar { border-top: 1px solid var(--border-dark); background: rgba(8,10,12,.55); backdrop-filter: blur(6px); }
@@ -299,27 +299,21 @@ body.drawer-open { overflow: hidden; }
 .hero-facts strong { font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 1vw, 1.75rem); font-weight: 700; text-transform: uppercase; line-height: 1; }
 .hero-facts span { font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--gray-400); }
 
-/* ---------- Interior page hero ---------- */
+/* ---------- Interior page title band ----------
+   Compact on purpose: page name + one line, then straight into the content.
+   The full photo hero is reserved for the homepage. */
 .page-hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  background: var(--ink-900); color: var(--white);
-  padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) clamp(3rem, 2rem + 4vw, 5rem);
+  position: relative; background: var(--ink-900); color: var(--white);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem);
 }
-.page-hero-media { position: absolute; inset: 0; z-index: -2; }
-.page-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.page-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(10,12,14,.95) 0%, rgba(10,12,14,.8) 50%, rgba(10,12,14,.55) 100%);
+.page-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, var(--brand-green) 0 33.33%, var(--brand-red) 33.33% 66.66%, var(--brand-blue) 66.66%);
 }
-.page-hero:not(:has(.page-hero-media))::after {
-  content: ""; position: absolute; right: -6%; top: -30%; width: 46%; aspect-ratio: 1; z-index: -1;
-  border-radius: 50%; border: 1px solid rgba(255,255,255,.07);
-  box-shadow: 0 0 0 60px rgba(255,255,255,.015), 0 0 0 140px rgba(255,255,255,.012);
-}
-.page-hero h1 { margin: 1rem 0 1.25rem; max-width: 14ch; }
-.page-hero .lead { color: rgba(255,255,255,.8); }
-.page-hero .eyebrow { color: var(--brand-green); }
-.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--gray-400); }
+.page-hero h1 { font-size: clamp(2.2rem, 1.7rem + 2.2vw, 3.5rem); margin: 0; max-width: 20ch; }
+.page-hero .lead { color: rgba(255,255,255,.8); margin-top: .6rem; font-size: var(--fs-body); }
+@media (min-width: 800px) { .page-hero .lead { font-size: 1.075rem; } }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 .9rem; padding: 0; font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--gray-400); }
 .breadcrumbs li + li::before { content: "/"; margin-right: .5rem; opacity: .5; }
 .breadcrumbs a { color: var(--gray-300); text-decoration: none; }
 .breadcrumbs a:hover { color: var(--white); text-decoration: underline; }
